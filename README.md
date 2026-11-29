@@ -1,30 +1,39 @@
 # Managing the Grid Impact of Growing Electric Vehicle Adoption Through Smart Charging
 
-This repository contains the Python scripts I wrote for the paper *Managing the Grid Impact of Growing Electric Vehicle Adoption Through Smart Charging*, by Eric He and Hepeng Li.
+This repository contains the Python scripts and simulation results accompanying the paper *Managing the Grid Impact of Growing Electric Vehicle Adoption Through Smart Charging* by Eric He and Hepeng Li.
 
-I used [GridAges](https://github.com/hepengli/GridAges), a grid simulation platform developed by Hepeng Li, to study how electric vehicle (EV) charging affects peak electricity demand on an IEEE 34-node distribution grid. My scripts compare four charging strategies over 365 test days: uncontrolled charging, lowest-price charging, DreamerV3-based smart charging, and a perfect-foresight benchmark. They also evaluate how peak demand and vehicle charging outcomes change as more EVs participate in smart charging.
+I wrote the study-specific scripts and used [GridAges](https://github.com/hepengli/GridAges), the grid simulation platform developed by Hepeng Li, to run the experiments. The study compares four EV charging strategies on an IEEE 34-node distribution grid over 365 test days: uncontrolled charging, lowest-price charging, DreamerV3-based smart charging, and a perfect-foresight benchmark. It also examines how the share of vehicles participating in smart charging affects peak grid demand and the fraction of vehicles that reach their charging target before departure.
 
 ## Repository contents
 
 - `smart_ev_charging/` contains the training, evaluation, and plotting scripts for the EV charging study.
+- `smart_ev_charging/results_selected_methods/` contains CSV results for the comparison of the four charging strategies.
+- `smart_ev_charging/results_smart_participation/` contains CSV results for the experiments that varied the share of vehicles participating in smart charging.
 - `microgrid_ems/train.py` is a separate script I wrote to train a PPO agent in the GridAges IEEE 13-node microgrid environment.
 
-## Recreating Figures 4–7
+## Recreate Figures 4–7 from the included CSVs
 
-The plotting scripts use saved simulation results. Keep both results folders inside `smart_ev_charging/` so the scripts can find the CSV files.
+The plotting scripts read the saved CSVs directly, so you can recreate these four figures without retraining the controller or rerunning the simulations.
 
-| Figure | Plotting script | Results folder | Required CSV files |
-| --- | --- | --- | --- |
-| 4. Daily peak grid demand | `plot_grid_import.py` | `results_selected_methods/` | `daily_selected_method_reduction_vs_uncontrolled.csv` |
-| 5. Charging behavior and state of charge at departure | `plot_ev_soc.py` | `results_selected_methods/` | `uncontrolled_step_metrics.csv`, `lowest_price_step_metrics.csv`, `dreamerv3_step_metrics.csv`, `perfect_foresight_step_metrics.csv`, `drl_daily_departure_soc_statistics.csv` |
-| 6. Peak reduction and charging-target success by participation level | `plot_participation_hypothesis.py` | `results_smart_participation/` | `participation_paper_summary.csv` |
-| 7. Daily charging and grid-import profiles by participation level | `plot_participation_mechanism.py` | `results_smart_participation/` | `participation_step_metrics.csv` |
+| Paper figure | What it shows | Script |
+| --- | --- | --- |
+| Figure 4 | Daily peak grid demand across the four charging strategies | `plot_grid_import.py` |
+| Figure 5 | EV charging profiles and battery state of charge at departure | `plot_ev_soc.py` |
+| Figure 6 | Peak-demand reduction and charging-target success at different participation levels | `plot_participation_hypothesis.py` |
+| Figure 7 | How daily charging and grid-import profiles change with participation | `plot_participation_mechanism.py` |
 
-From the repository root, run the following commands:
+Starting in the repository’s main folder, run:
 
-    cd smart_ev_charging
-    python3 -m pip install numpy pandas matplotlib
-    python3 plot_grid_import.py
-    python3 plot_ev_soc.py
-    python3 plot_participation_hypothesis.py
-    python3 plot_participation_mechanism.py
+```bash
+cd smart_ev_charging
+python3 -m pip install numpy pandas matplotlib
+python3 plot_grid_import.py
+python3 plot_ev_soc.py
+python3 plot_participation_hypothesis.py
+python3 plot_participation_mechanism.py
+```
+
+## Figure 3 and new simulation runs
+
+Figure 3 shows training progress. Its plotting script, `plot_training_curves.py`, reads a TensorBoard event log from the original training run. 
+
