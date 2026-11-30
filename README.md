@@ -1,6 +1,6 @@
 # Managing the Grid Impact of Growing Electric Vehicle Adoption Through Smart Charging
 
-This repository contains the Python scripts and simulation results accompanying the paper *Managing the Grid Impact of Growing Electric Vehicle Adoption Through Smart Charging* by Eric He and Hepeng Li.
+This repository contains the Python scripts and simulation results accompanying the paper *Managing the Grid Impact of Growing Electric Vehicle Adoption Through Smart Charging* by Eric He, and mentored by Professor Hepeng Li at the University of Maine.
 
 I wrote the study-specific scripts and used [GridAges](https://github.com/hepengli/GridAges), the grid simulation platform developed by Hepeng Li, to run the experiments. The study compares four EV charging strategies on an IEEE 34-node distribution grid over 365 test days: uncontrolled charging, lowest-price charging, DreamerV3-based smart charging, and a perfect-foresight benchmark. It also examines how the share of vehicles participating in smart charging affects peak grid demand and the fraction of vehicles that reach their charging target before departure.
 
