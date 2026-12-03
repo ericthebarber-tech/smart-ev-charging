@@ -2,7 +2,7 @@
 
 This repository contains the Python scripts and simulation results accompanying the paper *Managing the Grid Impact of Growing Electric Vehicle Adoption Through Smart Charging* by Eric He, and mentored by Professor Hepeng Li at the University of Maine.
 
-I wrote the study-specific scripts and used [GridAges](https://github.com/hepengli/GridAges), the grid simulation platform developed by Hepeng Li, to run the experiments. The study compares four EV charging strategies on an IEEE 34-node distribution grid over 365 test days: uncontrolled charging, lowest-price charging, DreamerV3-based smart charging, and a perfect-foresight benchmark. It also examines how the share of vehicles participating in smart charging affects peak grid demand and the fraction of vehicles that reach their charging target before departure.
+I wrote the study-specific scripts and used [GridAges](https://github.com/hepengli/GridAges), the grid simulation platform developed by Hepeng Li, to run the experiments. The study compares four EV charging strategies on an IEEE 34-node distribution grid over 365 test days. The four strategies are: uncontrolled charging, lowest-price charging, DreamerV3-based smart charging, and a perfect-foresight benchmark. The study also analyzes how the share of vehicles participating in smart charging affects peak grid demand and the fraction of vehicles that reach their charging target before departure.
 
 ## Repository contents
 
@@ -11,9 +11,9 @@ I wrote the study-specific scripts and used [GridAges](https://github.com/hepeng
 - `smart_ev_charging/results_smart_participation/` contains CSV results for the experiments that varied the share of vehicles participating in smart charging.
 - `microgrid_ems/train.py` is a separate script I wrote to train a PPO agent in the GridAges IEEE 13-node microgrid environment.
 
-## Recreate Figures 4–7 from the included CSVs
+## Recreate Figures 3–6 from the included CSVs
 
-The plotting scripts read the saved CSVs directly, so you can recreate these four figures without retraining the controller or rerunning the simulations.
+The plotting scripts read the saved CSVs directly. This means the four figures from the study can be recreated without retraining the controller or rerunning the simulations.
 
 | Paper figure | What it shows | Script |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ python3 plot_participation_hypothesis.py
 python3 plot_participation_mechanism.py
 ```
 
-## Figure 3 and new simulation runs
+## Figure 2 and new simulation runs
 
-Figure 3 shows training progress. Its plotting script, `plot_training_curves.py`, reads a TensorBoard event log from the original training run. 
+Figure 2 shows training progress. Its plotting script, `plot_training_curves.py`, reads a TensorBoard event log from the original training run. 
 
